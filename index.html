@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173d2b">
+  <meta name="description" content="Te invitamos a compartir una celebración especial de Navidad.">
+  <title>Inscripción | Celebración de Navidad</title>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Iconos -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="background-decoration decoration-one">✦</div>
+  <div class="background-decoration decoration-two">✧</div>
+  <div class="background-decoration decoration-three">✦</div>
+
+  <header class="header">
+    <a href="#" class="brand">
+      <span class="brand-icon">✧</span>
+      <span>UNA CELEBRACIÓN ESPECIAL</span>
+    </a>
+
+    <div class="header-decoration">
+      <span></span>
+      <i data-lucide="sparkles"></i>
+      <span></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PRESENTACIÓN -->
+    <section class="hero">
+
+      <div class="hero-label">
+        <span class="label-line"></span>
+        <span>TIEMPO DE CELEBRAR</span>
+        <span class="label-line"></span>
+      </div>
+
+      <h1>
+        Una época para
+        <span>compartir y agradecer.</span>
+      </h1>
+
+      <p class="hero-description">
+        La Navidad nos recuerda el regalo más grande de todos:
+        el nacimiento de Jesús. Queremos compartir este momento
+        especial con vos.
+      </p>
+
+      <div class="christmas-decoration">
+        <span>✧</span>
+        <i data-lucide="star"></i>
+        <span>✧</span>
+      </div>
+
+    </section>
+
+    <!-- FORMULARIO -->
+    <section class="registration-section">
+
+      <div class="form-card">
+
+        <div class="form-heading">
+          <div class="form-icon">
+            <i data-lucide="calendar-heart"></i>
+          </div>
+
+          <div>
+            <h2>Formulario de inscripción</h2>
+            <p>Completá tus datos para participar.</p>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <form id="registrationForm">
+
+          <div class="form-group">
+            <label for="nombre">Nombre y apellido</label>
+            <div class="input-wrapper">
+              <i data-lucide="user"></i>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Ej. Juan Pérez"
+                autocomplete="name"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edad">Edad</label>
+            <div class="input-wrapper">
+              <i data-lucide="cake"></i>
+              <input
+                type="number"
+                id="edad"
+                name="edad"
+                placeholder="Tu edad"
+                min="1"
+                max="120"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono celular</label>
+            <div class="input-wrapper">
+              <i data-lucide="phone"></i>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="Ej. 11 1234 5678"
+                autocomplete="tel"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <div class="input-wrapper">
+              <i data-lucide="mail"></i>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Ej. correo@email.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-group attendance-group">
+            <label>¿Vas a acompañarnos?</label>
+
+            <div class="attendance-options">
+
+              <label class="attendance-option">
+                <input
+                  type="radio"
+                  name="asistencia"
+                  value="Sí"
+                  required
+                >
+                <span class="attendance-content">
+                  <span class="attendance-emoji">🎄</span>
+                  <span>
+                    <strong>¡Sí, voy!</strong>
+                    <small>Confirmo mi asistencia</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="attendance-option">
+                <input
+                  type="radio"
+                  name="asistencia"
+                  value="No"
+                  required
+                >
+                <span class="attendance-content">
+                  <span class="attendance-emoji">🤍</span>
+                  <span>
+                    <strong>No podré asistir</strong>
+                    <small>Gracias por la invitación</small>
+                  </span>
+                </span>
+              </label>
+
+            </div>
+          </div>
+
+          <button type="submit" class="submit-button" id="submitButton">
+            <span>Enviar inscripción</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+
+          <p class="form-privacy">
+            <i data-lucide="lock"></i>
+            Tus datos serán utilizados únicamente para organizar el evento.
+          </p>
+
+        </form>
+
+        <!-- MENSAJE DE ÉXITO -->
+        <div class="success-message" id="successMessage" hidden>
+          <div class="success-icon">
+            <i data-lucide="check"></i>
+          </div>
+
+          <h3>¡Muchas gracias!</h3>
+
+          <p>
+            Tu inscripción fue recibida correctamente.
+            ¡Nos alegra que quieras compartir este momento!
+          </p>
+
+          <span class="success-star">✦</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+      <div class="footer-decoration">
+        <span></span>
+        <i data-lucide="star"></i>
+        <span></span>
+      </div>
+
+      <p class="footer-verse">
+        «Porque un niño nos es nacido, hijo nos es dado».
+      </p>
+
+      <span class="footer-reference">ISAÍAS 9:6</span>
+
+      <p class="footer-copy">
+        Hecho con amor para compartir la Navidad.
+      </p>
+
+    </footer>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <script src="main.js"></script>
+
+</body>
+</html>
