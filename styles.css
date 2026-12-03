@@ -792,3 +792,138 @@ body::before {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ==============================
+   PROGRAMA ESPECIAL
+============================== */
+
+.program-section {
+  width: min(100% - 40px, 1050px);
+  margin: 30px auto 75px;
+  text-align: center;
+}
+
+.program-section > h2 {
+  max-width: 750px;
+  margin: 18px auto;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  color: #f8f3e8;
+}
+
+.program-intro {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  color: #d8dfd8;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  text-align: left;
+}
+
+.program-card {
+  padding: 30px 25px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(212, 175, 95, 0.25);
+  border-radius: 16px;
+}
+
+.program-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: #d9b66e;
+  background: rgba(217, 182, 110, 0.10);
+  border-radius: 50%;
+}
+
+.program-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.program-card h3 {
+  margin: 0 0 13px;
+  color: #e5c783;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.program-card p {
+  margin: 0;
+  color: #e0e5df;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ==============================
+   UBICACIÓN
+============================== */
+
+.location-section {
+  width: min(100% - 30px, 900px);
+  margin: 35px auto 65px;
+}
+
+.location-image-label {
+  font-size: 15px;
+  letter-spacing: 1.5px;
+}
+
+.location-image-content h3 {
+  font-size: 34px;
+}
+
+.location-information h3 {
+  font-size: 20px;
+}
+
+.location-information p {
+  font-size: 16px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 700px) {
+  .program-section {
+    margin: 20px auto 55px;
+  }
+
+  .program-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .program-card {
+    padding: 25px 22px;
+  }
+
+  .location-section {
+    width: calc(100% - 24px);
+    margin: 25px auto 50px;
+  }
+
+  .location-image-content h3 {
+    font-size: 28px;
+  }
+
+  .location-information h3 {
+    font-size: 18px;
+  }
+
+  .location-information p {
+    font-size: 15px;
+  }
+}
