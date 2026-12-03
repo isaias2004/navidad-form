@@ -2,10 +2,8 @@
    CONFIGURACIÓN
 ============================== */
 
-// Más adelante vamos a colocar aquí
-// la URL de Google Apps Script.
-
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwch86b9x7Rg1ygr-sjfxGb5XVc63SmVOsvr6wKKoLud6CHhk7e05wTd6-Xfqs35ghS8g/exec";
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbwMXY2JX9-2Tfq0AxFefPmERXzskHCiSqxeFCkY0QDW7VAD3FlIP9lLZvLWNHIOEhLbzA/exec";
 
 
 /* ==============================
@@ -21,49 +19,52 @@ const successMessage = document.getElementById("successMessage");
    ENVÍO DEL FORMULARIO
 ============================== */
 
-form.addEventListener("submit", async function (event) {
+form.addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
-  // Validar los campos
   if (!form.checkValidity()) {
     form.reportValidity();
     return;
   }
 
-  // Obtener los datos
   const formData = new FormData(form);
 
   const inscripcion = {
     nombre: formData.get("nombre").trim(),
+    apellido: formData.get("apellido").trim(),
     edad: formData.get("edad"),
-    telefono: formData.get("telefono").trim(),
-    email: formData.get("email").trim(),
-    asistencia: formData.get("asistencia")
+    celular: formData.get("celular").trim(),
+    origen: formData.get("origen")
   };
 
-  // Evitar edades inválidas
   if (
-    Number(inscripcion.edad) < 1 ||
-    Number(inscripcion.edad) > 120
+    !inscripcion.nombre ||
+    !inscripcion.apellido ||
+    !inscripcion.celular ||
+    !inscripcion.origen
   ) {
+    alert("Por favor, completá todos los campos.");
+    return;
+  }
+
+  const edad = Number(inscripcion.edad);
+
+  if (!Number.isInteger(edad) || edad < 1 || edad > 120) {
     alert("Por favor, ingresá una edad válida.");
     return;
   }
 
-  // Comprobar que exista la conexión
-  if (!GOOGLE_SCRIPT_URL) {
-    alert("Todavía estamos configurando el formulario. ¡Ya casi está!");
-    return;
-  }
-
-  // Estado de carga
   submitButton.disabled = true;
-  submitButton.querySelector("span").textContent = "Enviando...";
+
+  const buttonText = submitButton.querySelector("span");
+  const originalText = buttonText.textContent;
+
+  buttonText.textContent = "Enviando inscripción...";
 
   try {
 
-    const response = await fetch(GOOGLE_SCRIPT_URL, {
+    await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
       headers: {
@@ -72,24 +73,26 @@ form.addEventListener("submit", async function (event) {
       body: new URLSearchParams(inscripcion)
     });
 
-    // En modo no-cors el navegador no permite leer
-    // la respuesta de Google Apps Script.
-    // La resolución de fetch no garantiza por sí sola
-    // que Google haya guardado los datos.
+    /*
+      IMPORTANTE:
+      Con no-cors no podemos leer la respuesta de Google.
+      La comprobación definitiva es verificar el registro
+      directamente en Google Sheets.
+    */
 
     mostrarExito();
 
   } catch (error) {
 
-    console.error("Error al enviar la inscripción:", error);
+    console.error("Error al enviar:", error);
 
     alert(
-      "No pudimos enviar tu inscripción. " +
-      "Por favor, revisá tu conexión e intentá nuevamente."
+      "No pudimos completar el envío. " +
+      "Revisá tu conexión e intentá nuevamente."
     );
 
     submitButton.disabled = false;
-    submitButton.querySelector("span").textContent = "Enviar inscripción";
+    buttonText.textContent = originalText;
 
   }
 
@@ -97,19 +100,28 @@ form.addEventListener("submit", async function (event) {
 
 
 /* ==============================
-   MOSTRAR CONFIRMACIÓN
+   CONFIRMACIÓN
 ============================== */
 
 function mostrarExito() {
 
   form.style.display = "none";
 
-  document.querySelector(".form-divider").style.display = "none";
+  const divider = document.querySelector(".form-divider");
+
+  if (divider) {
+    divider.style.display = "none";
+  }
 
   successMessage.hidden = false;
 
   if (window.lucide) {
     lucide.createIcons();
   }
+
+  successMessage.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 
 }
