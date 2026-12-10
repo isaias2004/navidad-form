@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,9 +17,7 @@
 
 <body>
 
-  <!-- DESTELLOS -->
-  <div class="sparkle sparkle-left">✦</div>
-  <div class="sparkle sparkle-right">✧</div>
+  <!-- DECORACIÓN LATERAL -->
   <div class="pine pine-left">❧</div>
   <div class="pine pine-right">❧</div>
 
@@ -98,6 +95,31 @@
 
       </div>
 
+      <!-- INFORMACIÓN DEL EVENTO -->
+      <div class="event-details" style="
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        margin: 35px auto 0;
+        padding: 18px 20px;
+        text-align: center;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: #e9efe9;
+      ">
+        <span style="color: #d5b77b;">TOTALMENTE GRATUITO</span>
+        <span style="color: #b99a60;">|</span>
+        <span>VIERNES 18/12</span>
+        <span style="color: #b99a60;">|</span>
+        <span>19:30 HS</span>
+        <span style="color: #b99a60;">|</span>
+        <span>HIPÓCRATES 3320</span>
+      </div>
+
     </section>
 
     <!-- FORMULARIO -->
@@ -112,8 +134,7 @@
 
           <div>
             <span class="form-overline">INSCRIBITE AQUÍ</span>
-            <h2>Tu inscripción</h2>
-            <p>Completá los casilleros con tus datos.</p>
+            <h2>Completa con tus datos</h2>
           </div>
         </div>
 
@@ -186,48 +207,47 @@
             </div>
           </div>
 
-          
-<div class="form-group origin-group">
-  <label for="origen">¿Cómo te enteraste del evento?</label>
+          <div class="form-group origin-group">
+            <label for="origen">¿Cómo te enteraste del evento?</label>
 
-  <div class="select-wrapper">
-    <i data-lucide="message-circle"></i>
+            <div class="select-wrapper">
+              <i data-lucide="message-circle"></i>
 
-    <select id="origen" name="origen" required>
-      <option value="" disabled selected>
-        Seleccioná una opción
-      </option>
-      <option value="Por redes">Por redes</option>
-      <option value="Asisto a Encuentro Canning">
-        Asisto a Encuentro Canning
-      </option>
-      <option value="Un amigo / familiar">
-        Un amigo / familiar
-      </option>
-      <option value="Folleto">Folleto</option>
-    </select>
+              <select id="origen" name="origen" required>
+                <option value="" disabled selected>
+                  Seleccioná una opción
+                </option>
+                <option value="Por redes">Por redes</option>
+                <option value="Asisto a Encuentro Canning">
+                  Asisto a Encuentro Canning
+                </option>
+                <option value="Un amigo / familiar">
+                  Un amigo / familiar
+                </option>
+                <option value="Folleto">Folleto</option>
+              </select>
 
-    <i data-lucide="chevron-down" class="select-arrow"></i>
-  </div>
-</div>
+              <i data-lucide="chevron-down" class="select-arrow"></i>
+            </div>
+          </div>
 
-<!-- QUIÉN TE INVITÓ -->
-<div class="form-group">
-  <label for="invitado">
-    ¿Podrías indicarnos quién te invitó? (opcional)
-  </label>
+          <!-- QUIÉN TE INVITÓ -->
+          <div class="form-group">
+            <label for="invitado">
+              ¿Podrías indicarnos quién te invitó? (opcional)
+            </label>
 
-  <div class="input-wrapper">
-    <i data-lucide="user-round"></i>
-    <input
-      type="text"
-      id="invitado"
-      name="invitado"
-      placeholder="Nombre de quien te invitó"
-      maxlength="100"
-    >
-  </div>
-</div>
+            <div class="input-wrapper">
+              <i data-lucide="user-round"></i>
+              <input
+                type="text"
+                id="invitado"
+                name="invitado"
+                placeholder="Nombre de quien te invitó"
+                maxlength="100"
+              >
+            </div>
+          </div>
 
           <button type="submit" class="submit-button" id="submitButton">
             <span>Enviar inscripción</span>
