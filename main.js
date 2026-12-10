@@ -35,7 +35,8 @@ form.addEventListener("submit", async function(event) {
     apellido: formData.get("apellido").trim(),
     edad: formData.get("edad"),
     celular: formData.get("celular").trim(),
-    origen: formData.get("origen")
+    origen: formData.get("origen"),
+    invitado: document.getElementById("invitado").value.trim()
   };
 
   if (

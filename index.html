@@ -186,29 +186,48 @@
             </div>
           </div>
 
-          <div class="form-group origin-group">
-            <label for="origen">¿Cómo te enteraste del evento?</label>
+          
+<div class="form-group origin-group">
+  <label for="origen">¿Cómo te enteraste del evento?</label>
 
-            <div class="select-wrapper">
-              <i data-lucide="message-circle"></i>
+  <div class="select-wrapper">
+    <i data-lucide="message-circle"></i>
 
-              <select id="origen" name="origen" required>
-                <option value="" disabled selected>
-                  Seleccioná una opción
-                </option>
-                <option value="Por redes">Por redes</option>
-                <option value="Asisto a Encuentro Canning">
-                  Asisto a Encuentro Canning
-                </option>
-                <option value="Un amigo / familiar">
-                  Un amigo / familiar
-                </option>
-                <option value="Folleto">Folleto</option>
-              </select>
+    <select id="origen" name="origen" required>
+      <option value="" disabled selected>
+        Seleccioná una opción
+      </option>
+      <option value="Por redes">Por redes</option>
+      <option value="Asisto a Encuentro Canning">
+        Asisto a Encuentro Canning
+      </option>
+      <option value="Un amigo / familiar">
+        Un amigo / familiar
+      </option>
+      <option value="Folleto">Folleto</option>
+    </select>
 
-              <i data-lucide="chevron-down" class="select-arrow"></i>
-            </div>
-          </div>
+    <i data-lucide="chevron-down" class="select-arrow"></i>
+  </div>
+</div>
+
+<!-- QUIÉN TE INVITÓ -->
+<div class="form-group">
+  <label for="invitado">
+    ¿Podrías indicarnos quién te invitó? (opcional)
+  </label>
+
+  <div class="input-wrapper">
+    <i data-lucide="user-round"></i>
+    <input
+      type="text"
+      id="invitado"
+      name="invitado"
+      placeholder="Nombre de quien te invitó"
+      maxlength="100"
+    >
+  </div>
+</div>
 
           <button type="submit" class="submit-button" id="submitButton">
             <span>Enviar inscripción</span>
